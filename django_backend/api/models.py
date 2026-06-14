@@ -1,5 +1,5 @@
 from django.db import models
-from django.contrib.auth.hashers import make_password
+from django.contrib.auth.hashers import make_password,check_password
 ##here many-one relation ma many ko part ma foreign key rakhna aru ma narakhda nai better 
 class User(models.Model):
     _id = models.AutoField(primary_key=True)
@@ -15,7 +15,7 @@ class User(models.Model):
     otp = models.CharField(max_length=6)
 
     def save(self, *args, **kwargs):
-        if self.Password and not self.Password.stratswith('pbkdf2_sha256'):
+        if self.Password and not self.Password.startswith('pbkdf2_sha256'):
             self.Password = make_password(self.Password)
         super().save(*args, **kwargs)
     class Meta:

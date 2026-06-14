@@ -34,6 +34,18 @@ EMAIL_PORT = 587
 EMAIL_HOST_USER = 'pradippokhrel2060@gmail.com'
 EMAIL_HOST_PASSWORD = '2003july26'
 
+
+import os
+CLOUDINARY_CLOUD_NAME = os.getenv("CLOUDINARY_CLOUD_NAME", "dtfggrtv8")
+CLOUDINARY_API_KEY = os.getenv("CLOUDINARY_API_KEY", "197781289636293")
+CLOUDINARY_API_SECRET = os.getenv("CLOUDINARY_API_SECRET", "4W918OMHJZ5Pd6X9XAduWGN2wBU")
+CLOUDINARY_URL = os.getenv(
+    "CLOUDINARY_URL",
+    f"cloudinary://{CLOUDINARY_API_KEY}:{CLOUDINARY_API_SECRET}@{CLOUDINARY_CLOUD_NAME}"
+)
+
+import cloudinary
+cloudinary.config(cloudinary_url=CLOUDINARY_URL)
 # Application definition
 
 INSTALLED_APPS = [
@@ -56,6 +68,19 @@ MIDDLEWARE = [
     "django.contrib.messages.middleware.MessageMiddleware",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
 ]
+REST_FRAMEWORK = {
+    'DEFAULT_AUTHENTICATION_CLASSES': [
+        'rest_framework_simplejwt.authentication.JWTAuthentication',
+    ],
+}
+
+REST_FRAMEWORK = {
+    'DEFAULT_RENDERER_CLASSES': [
+        'rest_framework.renderers.JSONRenderer',
+        'rest_framework.renderers.BrowsableAPIRenderer',
+    ]
+}
+
 
 ROOT_URLCONF = "django_backend.urls"
 

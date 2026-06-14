@@ -1,3 +1,5 @@
 .venv
 ./venv
 venv/bin/python
+venv
+django_backend/venv
